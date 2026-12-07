@@ -1,5 +1,7 @@
 import { ServiceCard } from "./components/ServiceCard";
 import { servicesData } from "./data/services";
+import { CrewCard } from "./components/CrewCard";
+import { CrewData } from "./data/crew";
 
 export default function Home() {
   return (
@@ -24,9 +26,19 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-3 gap-6 md:grid-cols-2">
             {servicesData.map((service) => (
               <ServiceCard key={service.id} {...service} />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="font-main text-3xl font-semibold">Nossa Equipe</h2>
+
+          <div className="grid grid-cols-3 gap3 sm:grid-cols-1">
+            {CrewData.map((item) => (
+              <CrewCard key={item.id} {...item} />
             ))}
           </div>
         </section>

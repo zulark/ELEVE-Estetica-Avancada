@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Cormorant_Garamond} from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
+import { SiteHeader } from "./components/SiteHeader";
+import { WhatsAppButton } from "./components/WhatsAppButton";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  display: "swap",
 });
-
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-garamont",
-  subsets: ["latin"],
-}) 
 
 export const metadata: Metadata = {
-  title: "ÉLEVÉ - Estética Avançada",
+  title: "ÉLEVÉ — Estética Avançada",
   description: "Sua melhor versão começa com autocuidado",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cormorantGaramond.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-main">{children}</body>
+    <html lang="pt-BR" className={`${playfair.variable} ${dmSans.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <SiteHeader />
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   );
 }

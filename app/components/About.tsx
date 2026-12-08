@@ -3,10 +3,11 @@ import { Reveal } from "./Reveal";
 import { BlobImage } from "./BlobImage";
 import { LazyVideo } from "./LazyVideo";
 import { asset } from "../lib/asset";
+import { SplitText } from "./SplitText";
 
 export function About() {
   return (
-    <Container as="section" id="sobre" className="grid items-center gap-20 lg:grid-cols-12 lg:gap-16">
+    <Container as="section" id="sobre" className="grid items-center overflow-x-clip gap-20 lg:grid-cols-12 lg:gap-16">
       <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
         <BlobImage shape={4} className="aspect-4/5">
           <LazyVideo src={asset("/video/facial-mask.mp4")} className="h-full w-full object-cover" />
@@ -29,7 +30,7 @@ export function About() {
         </Reveal>
 
         <Reveal as="h2" className="text-4xl sm:text-5xl lg:text-6xl" delay={100}>
-          Mais que estética: um tempo que é <em className="text-caramel">só seu.</em>
+          <SplitText>Mais que estética: um tempo que é <em className="text-caramel">só seu.</em></SplitText>
         </Reveal>
 
         <Reveal className="flex max-w-xl flex-col gap-5 text-base leading-8 text-muted" delay={200}>

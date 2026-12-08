@@ -7,7 +7,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Agendar pelo WhatsApp"
-      style={{ animationDelay: "1.5s" }}
+      style={{ animationDelay: "calc(var(--intro-offset) + 1.5s)" }}
       className="group fixed right-5 bottom-5 z-30 flex animate-rise items-center gap-3 sm:right-8 sm:bottom-8"
     >
       <span className="pointer-events-none hidden translate-x-2 rounded-full bg-ivory px-4 py-2 text-xs tracking-wide text-graphite opacity-0 shadow-sm ring-1 ring-line transition-all duration-500 ease-luxe group-hover:translate-x-0 group-hover:opacity-100 sm:block">

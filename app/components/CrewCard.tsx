@@ -9,9 +9,9 @@ export type CrewProps = {
   
   export function CrewCard({ name, role, description, icon }: CrewProps) {
     return (
-      <div className="group flex flex-col overflow-hidden border border-[#E8E3DA] bg-[#FDFCF9] transition-all duration-500 hover:border-[#C8B99F]">
+      <div className="group flex flex-col overflow-hidden border border-line bg-ivory transition-all duration-500 hover:border-caramel/40">
   
-        <div className="aspect-4/5 overflow-hidden bg-[#EAE6DE]">
+        <div className="aspect-4/5 overflow-hidden bg-sand">
           <img
             src={icon}
             alt={name}
@@ -20,7 +20,7 @@ export type CrewProps = {
         </div>
   
         <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A18E72]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-caramel">
             {role}
           </span>
   
@@ -28,7 +28,7 @@ export type CrewProps = {
             {name}
           </h3>
   
-          <p className="mt-3 text-sm leading-7 text-[#858078]">
+          <p className="mt-3 text-sm leading-7 text-muted">
             {description}
           </p>
         </div>

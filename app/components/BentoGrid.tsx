@@ -23,18 +23,18 @@ interface GridImage {
   
   export default function BentoGrid() {
     return (
-      <div className="mx-auto grid w-full max-w-6xl grid-flow-dense grid-cols-2 auto-rows-[140px] gap-2 sm:auto-rows-[180px] sm:gap-3 lg:auto-rows-[220px] lg:gap-4">
+      <div className="mx-auto grid w-full max-w-6xl grid-flow-dense grid-cols-2 auto-rows-35 gap-2 sm:auto-rows-180px sm:gap-3 lg:auto-rows-220px lg:gap-4">
         {images.map((img, idx) => (
           <div
             key={idx}
-            className={`group relative overflow-hidden rounded-sm bg-[#EAE6DE] ${spanClasses[img.span || 'default']}`}
+            className={`group relative overflow-hidden rounded-sm bg-sand ${spanClasses[img.span || 'default']}`}
           >
             <img
               src={img.src}
               alt={img.alt}
               className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#29251F]/10 via-transparent to-white/5 opacity-60" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#29251F]/10 via-transparent to-white/5 opacity-60" />
           </div>
         ))}
       </div>

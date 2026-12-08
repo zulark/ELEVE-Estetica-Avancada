@@ -1,6 +1,7 @@
 import { ServiceList } from "./components/ServiceList";
 import { servicesData } from "./data/services";
 import { CrewCard } from "./components/CrewCard";
+import type { BlobShape } from "./components/BlobImage";
 import { CrewData } from "./data/crew";
 import { whatsappLink } from "./data/contact";
 import BentoGrid from "./components/BentoGrid";
@@ -8,17 +9,14 @@ import { Reveal } from "./components/Reveal";
 import { Container } from "./components/Container";
 import { SectionHeader } from "./components/SectionHeader";
 import { Button } from "./components/Button";
+import { Hero } from "./components/Hero";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col gap-24 py-12 sm:py-16 lg:gap-32 lg:py-20">
+    <main className="flex flex-1 flex-col gap-24 pb-24 lg:gap-32 lg:pb-32">
+      <Hero />
 
-      <Container as="header" className="flex flex-col gap-3">
-        <h1 className="text-5xl italic tracking-logo sm:text-6xl lg:text-7xl">ÉLEVÉ</h1>
-        <span className="text-xs uppercase tracking-eyebrow text-caramel">Estética Avançada</span>
-      </Container>
-
-      <Container as="section" className="flex flex-col gap-12">
+      <Container as="section" id="sobre" className="flex flex-col gap-12">
         <BentoGrid />
         <Reveal as="p" className="mx-auto max-w-3xl text-center font-serif text-2xl leading-relaxed text-muted sm:text-3xl">
           Somos uma clínica de estética avançada que trabalha com tratamentos
@@ -48,7 +46,7 @@ export default function Home() {
         <div className="grid grid-cols-1 gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
           {CrewData.map((item, i) => (
             <Reveal key={item.id} delay={(i % 3) * 120} className={i % 3 === 1 ? "lg:mt-24" : ""}>
-              <CrewCard {...item} />
+              <CrewCard {...item} shape={((i % 4) + 1) as BlobShape} />
             </Reveal>
           ))}
         </div>

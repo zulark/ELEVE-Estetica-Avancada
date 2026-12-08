@@ -21,7 +21,7 @@ export function SectionHeader({ eyebrow, title, description, align = "left", act
       <div className={`flex flex-col gap-4 ${centered ? "items-center" : ""}`}>
         <span className="eyebrow">{eyebrow}</span>
         <h2 className="text-4xl sm:text-5xl">{title}</h2>
-        {description && <p className="max-w-xl text-sm leading-7 text-muted">{description}</p>}
+        {description && <p className="max-w-xl text-base leading-7 text-muted">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </Reveal>

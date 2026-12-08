@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
+import { SiteHeader } from "./components/SiteHeader";
+import { WhatsAppButton } from "./components/WhatsAppButton";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -23,7 +25,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${playfair.variable} ${dmSans.variable}`}>
-      <body className="flex min-h-screen flex-col">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <SiteHeader />
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   );
 }

@@ -18,18 +18,61 @@
   --tracking-button: 0.2em;
   --tracking-logo: 0.04em;
 
-  --text-micro: 0.625rem;
+  --text-micro: 0.725rem;
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --radius-arch: 999px 999px 0 0;
+  --radius-blob-1: 62% 38% 46% 54% / 60% 44% 56% 40%;
+  --radius-blob-2: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  --radius-blob-3: 55% 45% 35% 65% / 45% 60% 40% 55%;
+  --radius-blob-4: 70% 30% 52% 48% / 35% 48% 52% 65%;
 
-  --animate-spin-slow: spin 60s linear infinite;
+  --animate-morph: morph 20s ease-in-out infinite alternate;
+  --animate-unveil: unveil 1.8s var(--ease-luxe) both;
+  --animate-rise: rise 1.2s var(--ease-luxe) both;
+
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: scale(1.08);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes morph {
+    0% {
+      border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+    }
+    33% {
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+    66% {
+      border-radius: 55% 45% 35% 65% / 45% 60% 40% 55%;
+    }
+    100% {
+      border-radius: 70% 30% 52% 48% / 35% 48% 52% 65%;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
   }
 

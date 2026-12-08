@@ -23,7 +23,7 @@ interface GridImage {
   
   export default function BentoGrid() {
     return (
-      <div className="mx-auto grid w-full max-w-6xl grid-flow-dense grid-cols-2 auto-rows-35 gap-2 sm:auto-rows-180px sm:gap-3 lg:auto-rows-220px lg:gap-4">
+      <div className="mx-auto grid w-full max-w-6xl grid-flow-dense grid-cols-2 auto-rows-35 gap-2 sm:auto-rows-45 sm:gap-3 lg:auto-rows-55 lg:gap-4">
         {images.map((img, idx) => (
           <div
             key={idx}

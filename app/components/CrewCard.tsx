@@ -1,3 +1,5 @@
+import { BlobImage, type BlobShape } from "./BlobImage";
+
 export type CrewProps = {
   id: number;
   name: string;
@@ -6,24 +8,22 @@ export type CrewProps = {
   icon: string;
 };
 
-export function CrewCard({ name, role, description, icon }: CrewProps) {
+export function CrewCard({ name, role, description, icon, shape = 1 }: CrewProps & { shape?: BlobShape }) {
   return (
     <article className="group flex flex-col items-center text-center">
-      <div className="relative w-full max-w-sm">
-        <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-arch border border-caramel/40 transition-transform duration-1000 ease-luxe group-hover:translate-x-0 group-hover:translate-y-0" />
-        <div className="relative aspect-3/4 overflow-hidden rounded-arch bg-sand">
-          <img
-            src={icon}
-            alt={name}
-            className="h-full w-full object-cover object-top transition-transform duration-1400 ease-luxe group-hover:scale-104"
-          />
-        </div>
-      </div>
+      <BlobImage
+        src={icon}
+        alt={name}
+        shape={shape}
+        className="aspect-4/5 w-full max-w-sm"
+        backdropClassName="translate-x-4 translate-y-5 transition-transform duration-1000 ease-luxe group-hover:translate-x-0 group-hover:translate-y-0"
+        imgClassName="object-top transition-transform duration-1400 ease-luxe group-hover:scale-104"
+      />
 
       <div className="mt-10 flex max-w-xs flex-col items-center gap-3">
         <span className="text-micro uppercase tracking-eyebrow text-caramel">{role}</span>
         <h3 className="text-3xl">{name}</h3>
-        <p className="text-sm leading-7 text-muted">{description}</p>
+        <p className="text-base leading-7 text-muted">{description}</p>
       </div>
     </article>
   );

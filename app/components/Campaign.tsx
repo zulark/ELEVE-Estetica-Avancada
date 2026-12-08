@@ -3,6 +3,7 @@ import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { BlobImage } from "./BlobImage";
 import { Button } from "./Button";
+import { asset } from "../lib/asset";
 
 export function Campaign() {
   return (
@@ -36,7 +37,7 @@ export function Campaign() {
 
         <Reveal delay={200} className="relative mx-auto w-full max-w-xs lg:col-span-4 lg:col-start-9 lg:max-w-none">
           <BlobImage
-            src="/img/detail_bottle-shadow.jpg"
+            src={asset("/img/detail_bottle-shadow.jpg")}
             shape={2}
             backdrop="caramel"
             backdropClassName="-translate-x-5 translate-y-6"

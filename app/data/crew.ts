@@ -1,4 +1,5 @@
 import { CrewProps } from "../components/CrewCard";
+import { asset } from "../lib/asset";
 
 export const CrewData: CrewProps[] = [
     {
@@ -6,7 +7,7 @@ export const CrewData: CrewProps[] = [
         name: "Dra. Mariana Costa",
         role: "Fundadora e especialista em estética facial",
         description: "Graduada em Biomedicina, com especialização em estética avançada. Atua há mais de 8 anos na área.",
-        icon: "/img/crew_1.jpg"
+        icon: asset("/img/crew_1.jpg")
     },
 
     {
@@ -14,7 +15,7 @@ export const CrewData: CrewProps[] = [
         name: "Camila Rodrigues",
         role: "Especialista em tratamentos corporais",
         description: "Atua com protocolos corporais personalizados, drenagem linfática e cuidados com a pele.",
-        icon: "/img/crew_2.jpg"
+        icon: asset("/img/crew_2.jpg")
     },
 
     {
@@ -22,7 +23,7 @@ export const CrewData: CrewProps[] = [
         name: "Juliana Martins",
         role: "Esteticista Facial",
         description: "Especializada em cuidados faciais, limpeza de pele e protocolos de revitalização.",
-        icon: "/img/crew_3.jpg"
+        icon: asset("/img/crew_3.jpg")
     },
 
     

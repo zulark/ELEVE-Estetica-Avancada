@@ -2,6 +2,7 @@ import { whatsappLink } from "../data/contact";
 import { Container } from "./Container";
 import { Button } from "./Button";
 import { BlobImage } from "./BlobImage";
+import { asset } from "../lib/asset";
 
 export function Hero() {
   return (
@@ -46,7 +47,7 @@ export function Hero() {
 
         <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:mr-0 lg:max-w-md">
           <BlobImage
-            src="/img/header_2.jpg"
+            src={asset("/img/header_2.jpg")}
             alt="Sala de atendimento da ÉLEVÉ, com arcos iluminados e tons neutros"
             shape={1}
             className="aspect-4/5"
@@ -59,7 +60,7 @@ export function Hero() {
             style={{ animationDelay: "1100ms" }}
           >
             <BlobImage
-              src="/img/texture_silk.jpg"
+              src={asset("/img/texture_silk.jpg")}
               shape={3}
               backdrop="caramel"
               backdropClassName="-translate-x-3 translate-y-3"

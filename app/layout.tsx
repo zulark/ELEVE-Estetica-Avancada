@@ -1,34 +1,32 @@
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Cormorant_Garamond} from "next/font/google";
+import { Cormorant_Garamond, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"]
+})
 
 const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-garamont",
+  variable: "--font-cormorant",
   subsets: ["latin"],
-}) 
+})
 
 export const metadata: Metadata = {
-  title: "ÉLEVÉ - Estética Avançada",
+  title: "ÉLEVÉ — Estética Avançada",
   description: "Sua melhor versão começa com autocuidado",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cormorantGaramond.variable} h-full antialiased`}
+      lang="pt-BR"
+      className={`${cormorantGaramond.variable} ${playfair.variable} min-h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-main">{children}</body>
+      <body className="min-h-screen flex flex-col bg-[#F8F6F2] font-main text-[#34332E] selection:bg-[#D9CEBC] selection:text-[#34332E]">
+        {children}
+      </body>
     </html>
   );
 }

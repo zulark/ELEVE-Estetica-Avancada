@@ -2,18 +2,19 @@ import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { BlobImage } from "./BlobImage";
 import { LazyVideo } from "./LazyVideo";
+import { asset } from "../lib/asset";
 
 export function About() {
   return (
     <Container as="section" id="sobre" className="grid items-center gap-20 lg:grid-cols-12 lg:gap-16">
       <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
         <BlobImage shape={4} className="aspect-4/5">
-          <LazyVideo src="/video/facial-mask.mp4" className="h-full w-full object-cover" />
+          <LazyVideo src={asset("/video/facial-mask.mp4")} className="h-full w-full object-cover" />
         </BlobImage>
 
         <Reveal className="absolute -right-4 -bottom-10 w-36 sm:-right-10 sm:w-48" delay={200}>
           <BlobImage
-            src="/img/detail_serum-stone.jpg"
+            src={asset("/img/detail_serum-stone.jpg")}
             shape={2}
             backdrop="caramel"
             backdropClassName="translate-x-3 -translate-y-3"

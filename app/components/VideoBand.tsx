@@ -1,10 +1,11 @@
 import { LazyVideo } from "./LazyVideo";
 import { Reveal } from "./Reveal";
+import { asset } from "../lib/asset";
 
 export function VideoBand() {
   return (
     <section className="relative flex h-128 items-center justify-center overflow-hidden lg:h-160">
-      <LazyVideo src="/video/facial-device.mp4" className="absolute inset-0 h-full w-full object-cover" />
+      <LazyVideo src={asset("/video/facial-device.mp4")} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-caramel/40 mix-blend-multiply" />
       <div className="absolute inset-0 bg-graphite/40" />
 

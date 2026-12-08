@@ -1,43 +1,30 @@
+import { galleryImages, type GalleryImage } from "../data/gallery";
+import { Reveal } from "./Reveal";
 
-interface GridImage {
-    src: string;
-    alt: string;
-    span?: 'default' | 'wide' | 'tall' | 'big';
-  }
-  
-  const images: GridImage[] = [
-    { src: 'https://placehold.co/800x1000', alt: 'Large square', span: 'big' },
-    { src: 'https://placehold.co/640x1000', alt: 'Standard', span: 'default' },
-    { src: 'https://placehold.co/200x600', alt: 'Tall vertical', span: 'tall' },
-    { src: 'https://placehold.co/500x620', alt: 'Standard', span: 'default' },
-    { src: 'https://placehold.co/600x400', alt: 'Wide horizontal', span: 'wide' },
-    { src: 'https://placehold.co/400x250', alt: 'Wide horizontal', span: 'wide' },
-  ];
-  
-  const spanClasses = {
-    default: '',
-    wide: 'col-span-2',
-    tall: 'row-span-2',
-    big: 'col-span-2 row-span-2',
-  };
-  
-  export default function BentoGrid() {
-    return (
-      <div className="mx-auto grid w-full max-w-6xl grid-flow-dense grid-cols-2 auto-rows-35 gap-2 sm:auto-rows-45 sm:gap-3 lg:auto-rows-55 lg:gap-4">
-        {images.map((img, idx) => (
-          <div
-            key={idx}
-            className={`group relative overflow-hidden rounded-sm bg-sand ${spanClasses[img.span || 'default']}`}
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-104"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-graphite/10 via-transparent to-white/5 opacity-60" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-  
+const spanClasses: Record<NonNullable<GalleryImage["span"]>, string> = {
+  default: "",
+  wide: "col-span-2",
+  big: "col-span-2 row-span-2",
+};
+
+export default function BentoGrid() {
+  return (
+    <div className="grid grid-flow-dense auto-rows-35 grid-cols-2 gap-3 sm:auto-rows-45 lg:auto-rows-55 lg:grid-cols-4 lg:gap-4">
+      {galleryImages.map((img, i) => (
+        <Reveal
+          key={img.src}
+          delay={(i % 4) * 100}
+          className={`group relative overflow-hidden rounded-3xl bg-sand ${spanClasses[img.span ?? "default"]}`}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-1400 ease-luxe group-hover:scale-104"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-graphite/15 via-transparent to-transparent" />
+        </Reveal>
+      ))}
+    </div>
+  );
+}

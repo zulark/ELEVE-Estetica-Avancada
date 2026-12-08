@@ -16,6 +16,8 @@ import { VideoBand } from "./components/VideoBand";
 import { Testimonials } from "./components/Testimonials";
 import { Gallery } from "./components/Gallery";
 import { Campaign } from "./components/Campaign";
+import { Faq } from "./components/Faq";
+import { Contact } from "./components/Contact";
 
 export default function Home() {
   return (
@@ -35,6 +37,15 @@ export default function Home() {
         />
 
         <ServiceList services={servicesData} />
+
+        <Reveal className="flex flex-col items-start gap-4 rounded-3xl bg-sand/60 px-8 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <p className="font-serif text-2xl text-graphite">
+            Não sabe por onde começar? <em className="text-caramel">A gente te ajuda.</em>
+          </p>
+          <Button variant="outline" size="sm" arrow href="#concierge">
+            Descobrir meu tratamento
+          </Button>
+        </Reveal>
       </Container>
 
       <Results />
@@ -66,6 +77,10 @@ export default function Home() {
       <Gallery />
 
       <Campaign />
+
+      <Faq />
+
+      <Contact />
     </main>
   );
 }

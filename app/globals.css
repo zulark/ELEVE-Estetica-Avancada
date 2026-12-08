@@ -1,29 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --beige: #e9dfd2;
-  --off-white: #f8f6f2;
-  --caramel: #9b806a;
-  --graphite: #39332f; 
-  --foreground: #171717;
+/*
+  DESIGN TOKENS
+  Tudo que é "decisão de marca" mora aqui. Cada variável --color-X
+  vira automaticamente as classes bg-X, text-X, border-X etc.
+  Regra: nos componentes, nunca mais escreva um hex solto.
+*/
+@theme {
+  /* Paleta do cliente */
+  --color-cream: #f8f6f2;     /* fundo principal (off-white) */
+  --color-sand: #e9dfd2;      /* bege: fundos alternados, placeholders */
+  --color-caramel: #9b806a;   /* acento: eyebrows, preços, botões */
+  --color-graphite: #39332f;  /* títulos e texto forte */
+
+  /* Tons de apoio (derivados da paleta) */
+  --color-ivory: #fdfcf9;          /* superfície de cards */
+  --color-line: #e4ddd2;           /* bordas e divisórias */
+  --color-muted: #7d756d;          /* texto corrido (contraste AA no cream) */
+  --color-caramel-dark: #7f6654;   /* hover de botões */
+
+  /* Tipografia: as fontes reais vêm do next/font (layout.tsx) */
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Espaçamento das letras para eyebrows e labels */
+  --tracking-eyebrow: 0.3em;
+
+  /* Curva de movimento da marca: começa rápido e "pousa" devagar.
+     Vira a classe ease-luxe. Use em TODAS as transições, para manter consistência. */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--beige);
-  --color-foreground: var(--foreground);
-  --font-cormorant: var(--font-cormorant);
-  --font-playfair: var(--font-playfair);
-}
-
-/* 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --beige: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
-} */
 
-body {
-  background: var(--beige);
-  color: var(--foreground);
+  body {
+    @apply bg-cream font-sans text-graphite antialiased;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif font-normal text-graphite;
+    letter-spacing: -0.01em;   /* serifas grandes ficam mais elegantes levemente apertadas */
+    line-height: 1.1;
+    text-wrap: balance;        /* evita uma palavra sozinha na última linha do título */
+  }
+
+  p {
+    text-wrap: pretty;         /* evita "viúvas" nos parágrafos */
+  }
+
+  :focus-visible {
+    @apply outline-1 outline-offset-4 outline-caramel;
+  }
+
+  ::selection {
+    @apply bg-sand text-graphite;
+  }
+}
+
+/*
+  UTILITÁRIOS DA MARCA
+  @utility cria classes novas no Tailwind v4 (funcionam com hover:, sm: etc).
+*/
+
+/* Eyebrow com fio fino antes do texto: detalhe editorial */
+@utility eyebrow {
+  @apply inline-flex items-center gap-4 text-xs uppercase tracking-eyebrow text-caramel;
+
+  &::before {
+    content: "";
+    @apply h-px w-10 bg-caramel/50;
+  }
+}
+
+/* Reveal ao rolar: o estado inicial fica escondido e .is-visible é adicionada pelo <Reveal> */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.1s var(--ease-luxe),
+    transform 1.1s var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Acessibilidade: quem pediu menos movimento no sistema não vê animação */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }

@@ -2,6 +2,7 @@ import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { SkinReveal } from "./SkinReveal";
 import { asset } from "../lib/asset";
+import { SplitText } from "./SplitText";
 
 const steps = [
   { title: "Avaliação", text: "Análise da pele, do histórico e dos seus objetivos." },
@@ -33,7 +34,7 @@ export function Results() {
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
           <span className="eyebrow">Como funciona</span>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl">
-            Uma pele que <em className="text-caramel">respira</em> de novo
+            <SplitText>Uma pele que <em className="text-caramel">respira</em> de novo</SplitText>
           </h2>
           <p className="max-w-lg text-base leading-8 text-muted">
             Passe o cursor, ou o dedo, sobre o rosto e trate a pele você mesma. Um exemplo do que a limpeza de

@@ -3,5 +3,5 @@ export const navLinks = [
   { href: "#tratamentos", label: "Tratamentos" },
   { href: "#resultados", label: "Resultados" },
   { href: "#equipe", label: "Equipe" },
-  { href: "#estrutura", label: "Estrutura" },
+  { href: "#contato", label: "Contato" },
 ];

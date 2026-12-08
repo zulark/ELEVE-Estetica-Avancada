@@ -4,6 +4,7 @@ import { Reveal } from "./Reveal";
 import { BlobImage } from "./BlobImage";
 import { Button } from "./Button";
 import { asset } from "../lib/asset";
+import { SplitText } from "./SplitText";
 
 export function Campaign() {
   return (
@@ -15,7 +16,7 @@ export function Campaign() {
           </Reveal>
 
           <Reveal as="h2" delay={100} className="text-4xl text-cream sm:text-5xl lg:text-6xl">
-            Seu momento de autocuidado <em className="text-sand">começa aqui.</em>
+            <SplitText>Seu momento de autocuidado <em className="text-sand">começa aqui.</em></SplitText>
           </Reveal>
 
           <Reveal as="p" delay={200} className="max-w-lg text-base leading-8 text-cream/70">

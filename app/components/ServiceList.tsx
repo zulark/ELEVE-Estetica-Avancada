@@ -16,7 +16,7 @@ export type Service = {
   icon: string;
 };
 
-function formatDuration({ duration, duration_min, duration_max }: Service) {
+export function formatDuration({ duration, duration_min, duration_max }: Service) {
   if (duration_min && duration_max) return `${duration_min}–${duration_max} min`;
   if (duration && /^\d+$/.test(duration)) return `${duration} min`;
   return duration ?? "";

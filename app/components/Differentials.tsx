@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
+import { SplitText } from "./SplitText";
 
 const icon = "h-8 w-8 stroke-caramel";
 
@@ -53,7 +54,7 @@ export function Differentials() {
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
           <span className="eyebrow">Por que a ÉLEVÉ</span>
           <h2 className="text-4xl sm:text-5xl">
-            O cuidado que você <em className="text-caramel">merece</em>
+            <SplitText>O cuidado que você <em className="text-caramel">merece</em></SplitText>
           </h2>
         </Reveal>
 

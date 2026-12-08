@@ -4,26 +4,27 @@ import { CrewCard } from "./components/CrewCard";
 import type { BlobShape } from "./components/BlobImage";
 import { CrewData } from "./data/crew";
 import { whatsappLink } from "./data/contact";
-import BentoGrid from "./components/BentoGrid";
 import { Reveal } from "./components/Reveal";
 import { Container } from "./components/Container";
 import { SectionHeader } from "./components/SectionHeader";
 import { Button } from "./components/Button";
 import { Hero } from "./components/Hero";
+import { About } from "./components/About";
+import { Differentials } from "./components/Differentials";
+import { Results } from "./components/Results";
+import { VideoBand } from "./components/VideoBand";
+import { Testimonials } from "./components/Testimonials";
+import { Gallery } from "./components/Gallery";
+import { Campaign } from "./components/Campaign";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col gap-24 pb-24 lg:gap-32 lg:pb-32">
+    <main className="flex flex-1 flex-col gap-24 lg:gap-32">
       <Hero />
 
-      <Container as="section" id="sobre" className="flex flex-col gap-12">
-        <BentoGrid />
-        <Reveal as="p" className="mx-auto max-w-3xl text-center font-serif text-2xl leading-relaxed text-muted sm:text-3xl">
-          Somos uma clínica de estética avançada que trabalha com tratamentos
-          faciais e corporais, combinando tecnologia, atendimento
-          personalizado e cuidado com a beleza natural.
-        </Reveal>
-      </Container>
+      <About />
+
+      <Differentials />
 
       <Container as="section" id="tratamentos" className="flex flex-col gap-12">
         <SectionHeader
@@ -35,6 +36,10 @@ export default function Home() {
 
         <ServiceList services={servicesData} />
       </Container>
+
+      <Results />
+
+      <VideoBand />
 
       <Container as="section" id="equipe" className="flex flex-col gap-12">
         <SectionHeader
@@ -56,6 +61,11 @@ export default function Home() {
         </Reveal>
       </Container>
 
+      <Testimonials />
+
+      <Gallery />
+
+      <Campaign />
     </main>
   );
 }

@@ -45,7 +45,7 @@ export function SiteHeader() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-10 md:flex">
+          <nav className="hidden items-center gap-10 lg:flex">
             {navLinks.map((link) => (
               <Button key={link.href} variant="link" href={link.href}>
                 {link.label}
@@ -62,7 +62,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="relative h-10 w-10 md:hidden"
+            className="relative h-10 w-10 lg:hidden"
           >
             <span
               className={`absolute left-2 h-px w-6 bg-graphite transition-all duration-500 ease-luxe ${
@@ -80,7 +80,7 @@ export function SiteHeader() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 top-16 bottom-0 z-40 bg-cream transition-opacity duration-500 ease-luxe md:hidden ${
+        className={`fixed inset-x-0 top-16 bottom-0 z-40 bg-cream transition-opacity duration-500 ease-luxe lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

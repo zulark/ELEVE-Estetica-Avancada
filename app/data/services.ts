@@ -1,6 +1,6 @@
-import { ServiceProps } from "../components/ServiceCard"
+import type { Service } from "../components/ServiceList";
 
-export const servicesData: ServiceProps[] = [
+export const servicesData: Service[] = [
     {
       id: "limpeza-premium",
       title: "Limpeza de Pele Premium",
@@ -8,7 +8,7 @@ export const servicesData: ServiceProps[] = [
       duration_min: "60",
       duration_max: "90",
       price: "R$180",
-      icon: "img/service_1.jpg"
+      icon: "/img/service_1.jpg"
     },
     {
       id: "radiofrequencia-facial",
@@ -17,7 +17,7 @@ export const servicesData: ServiceProps[] = [
       duration_min: "40",
       duration_max: "60",
       price: "R$250",
-      icon: "img/service_2.jpg"
+      icon: "/img/service_2.jpg"
     },
     {
       id: "hidratacao-facial",
@@ -25,7 +25,7 @@ export const servicesData: ServiceProps[] = [
       description: "Tratamento voltado à hidratação, revitalização e melhora da aparência da pele.",
       duration: "50",
       price: "R$160",
-      icon: "img/service_3.jpg"
+      icon: "/img/service_3.jpg"
     },
     {
       id: "drenagem-linfatica",
@@ -33,7 +33,7 @@ export const servicesData: ServiceProps[] = [
       description: "Técnica de massagem que auxilia na circulação linfática e na redução de inchaços.",
       duration: "60",
       price: "R$150",
-      icon: "img/service_4.jpg"
+      icon: "/img/service_4.jpg"
     },
     {
       id: "tratamento-corporal",
@@ -41,7 +41,7 @@ export const servicesData: ServiceProps[] = [
       description: "Protocolos personalizados voltados à melhora da aparência da pele e ao cuidado corporal.",
       duration: "Conforme protocolo",
       price: "R$220",
-      icon: "img/service_5.jpg"
+      icon: "/img/service_5.jpg"
     },
     {
       id: "peeling-quimico",
@@ -50,6 +50,6 @@ export const servicesData: ServiceProps[] = [
       duration_min: "40",
       duration_max: "60",
       price: "R$200",
-      icon: "img/service_6.jpg"
+      icon: "/img/service_6.jpg"
     }
   ]

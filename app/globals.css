@@ -15,8 +15,16 @@
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --tracking-eyebrow: 0.3em;
+  --tracking-button: 0.2em;
+  --tracking-logo: 0.04em;
+
+  --text-micro: 0.625rem;
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-arch: 999px 999px 0 0;
+
+  --animate-spin-slow: spin 60s linear infinite;
 }
 
 @layer base {

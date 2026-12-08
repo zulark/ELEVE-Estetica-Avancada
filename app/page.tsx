@@ -1,4 +1,4 @@
-import { ServiceCard } from "./components/ServiceCard";
+import { ServiceList } from "./components/ServiceList";
 import { servicesData } from "./data/services";
 import { CrewCard } from "./components/CrewCard";
 import { CrewData } from "./data/crew";
@@ -14,7 +14,7 @@ export default function Home() {
     <main className="flex flex-1 flex-col gap-24 py-12 sm:py-16 lg:gap-32 lg:py-20">
 
       <Container as="header" className="flex flex-col gap-3">
-        <h1 className="text-5xl italic tracking-[0.04em] sm:text-6xl lg:text-7xl">ÉLEVÉ</h1>
+        <h1 className="text-5xl italic tracking-logo sm:text-6xl lg:text-7xl">ÉLEVÉ</h1>
         <span className="text-xs uppercase tracking-eyebrow text-caramel">Estética Avançada</span>
       </Container>
 
@@ -35,13 +35,7 @@ export default function Home() {
           action={<Button variant="link" arrow href={whatsappLink()}>Agendar avaliação</Button>}
         />
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {servicesData.map((service, i) => (
-            <Reveal key={service.id} delay={(i % 3) * 120}>
-              <ServiceCard {...service} />
-            </Reveal>
-          ))}
-        </div>
+        <ServiceList services={servicesData} />
       </Container>
 
       <Container as="section" id="equipe" className="flex flex-col gap-12">
@@ -51,9 +45,9 @@ export default function Home() {
           description="Profissionais dedicados a oferecer uma experiência única, com atenção a cada detalhe."
         />
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
           {CrewData.map((item, i) => (
-            <Reveal key={item.id} delay={(i % 3) * 120}>
+            <Reveal key={item.id} delay={(i % 3) * 120} className={i % 3 === 1 ? "lg:mt-24" : ""}>
               <CrewCard {...item} />
             </Reveal>
           ))}

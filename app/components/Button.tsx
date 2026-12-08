@@ -8,7 +8,7 @@ type ButtonProps = ComponentProps<"a"> & {
 };
 
 const base =
-  "group inline-flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-500 ease-luxe";
+  "group inline-flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-button transition-colors duration-500 ease-luxe";
 
 const variants: Record<Variant, string> = {
   primary: "rounded-full bg-caramel px-8 py-4 text-cream hover:bg-caramel-dark",

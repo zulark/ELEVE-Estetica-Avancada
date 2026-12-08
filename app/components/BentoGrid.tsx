@@ -32,9 +32,9 @@ interface GridImage {
             <img
               src={img.src}
               alt={img.alt}
-              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-104"
             />
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#29251F]/10 via-transparent to-white/5 opacity-60" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-graphite/10 via-transparent to-white/5 opacity-60" />
           </div>
         ))}
       </div>

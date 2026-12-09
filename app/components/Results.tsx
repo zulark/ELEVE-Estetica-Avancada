@@ -16,7 +16,7 @@ function Step({ index, title, text, align }: { index: number; title: string; tex
     <Reveal
       as="li"
       delay={index * 120}
-      className={`flex flex-col gap-2 border-t border-line pt-5 ${align === "right" ? "lg:items-end lg:text-right" : ""}`}
+      className={`flex flex-col gap-2 rounded-b-2xl border-t border-line bg-cream/75 px-4 pt-5 pb-4 backdrop-blur-sm rounded-2xl ${align === "right" ? "lg:items-end lg:text-right" : ""}`}
     >
       <span className="font-serif text-sm text-caramel italic">{String(index + 1).padStart(2, "0")}</span>
       <h3 className="text-xl">{title}</h3>
@@ -31,7 +31,7 @@ export function Results() {
       <img src={asset("/img/topo-lines.svg")} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
 
       <Container className="relative flex flex-col gap-14">
-        <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
+        <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5 bg-cream/75 px-5 py-6 text-center backdrop-blur-sm rounded-2xl">
           <span className="eyebrow">Como funciona</span>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl">
             <SplitText>Uma pele que <em className="text-caramel">respira</em> de novo</SplitText>
